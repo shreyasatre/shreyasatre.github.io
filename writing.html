@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles/styles.css">
+    <title>Writing</title>
+    <!-- Renders a Markdown file from /writings/ in the browser. -->
+    <!-- Usage: /writing.html?post=001_what_am_i_supposed_to_feel  (file name without .md) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+</head>
+<body>
+    <div class="toggle-button">
+        <input class="checkbox" id="chk" type="checkbox">
+        <label class="label" for="chk">
+          <div class="ball"></div>
+        </label>
+    </div>
+    <p><a href="/">&larr; home</a></p>
+
+    <article id="content"><p>Loading…</p></article>
+
+    <script src="scripts/scripts.js"></script>
+    <script>
+        const content = document.getElementById("content");
+        const post = new URLSearchParams(location.search).get("post") || "";
+
+        // Allow only plain file names (letters, numbers, _ and -), so the page can't be pointed elsewhere.
+        if (!/^[\w-]+$/.test(post)) {
+            content.innerHTML = "<p>Writing not found.</p>";
+        } else {
+            fetch(`/writings/${post}.md`)
+                .then(response => response.ok ? response.text() : Promise.reject(response.status))
+                .then(markdown => {
+                    // Remove Obsidian/YAML front matter (a --- block of "key: value" lines at the very top), if present.
+                    markdown = markdown.replace(/^---\r?\n(?:[\w-]+:.*\r?\n|[ \t]+.*\r?\n|[ \t]*\r?\n)*?---\r?\n/, "");
+                    content.innerHTML = marked.parse(markdown);
+
+                    // Use the first heading as the browser tab title.
+                    const heading = content.querySelector("h1");
+                    if (heading) document.title = heading.textContent;
+                })
+                .catch(() => {
+                    content.innerHTML = "<p>Writing not found.</p>";
+                });
+        }
+    </script>
+</body>
+</html>
