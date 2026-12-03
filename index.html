@@ -1,32 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="styles/styles.css">
-    <title>Hello</title>
+    <meta name="description" content="Shreyas Atre — software programmer who likes solving puzzles and problems, writing a short essay every day.">
+    <title>shreyas atre</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <!-- Apply a saved light/dark choice before anything paints, so there is no flash. Dark is the default. -->
+    <script>
+        try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="/styles/styles.css">
 </head>
-<body>
-    <div class="toggle-button">
-        <input class="checkbox" id="chk" type="checkbox">
-        <label class="label" for="chk">
-          <div class="ball"></div>
-        </label>
-    </div>
-    <h1>hello, world. my name is shreyas.</h1>
-    <h3>my writings.</h3>
+<body data-view="home">
+    <a class="skip" href="#main">Skip to content</a>
 
-    <ul style="list-style-type:none;">
-        <li><a href="/writings/001_what_am_i_supposed_to_feel.md" target="_blank" rel="noopener noreferrer">What am I Supposed to Feel?</a></li>
-        <li><a href="/writings/002_fear_of_failing_routines.md" target="_blank" rel="noopener noreferrer">Fear of Failing Routines</a></li>
-    </ul>
-    
-    <h3>some projects.</h3>
-    <ul style="list-style-type: none;">
-        <li><a href="/projects/semanticuialert" target="_blank" rel="noopener noreferrer">Semantic UI Alert</a></li>
-    </ul>
-    <script src="scripts/scripts.js"></script>
+    <!-- Top bar: shown on phones and narrow screens only -->
+    <header class="topbar">
+        <a class="brand" href="/" data-nav="home">shreyas atre</a>
+        <a class="back" href="/" data-nav="home">← home</a>
+        <button type="button" class="theme-toggle" aria-label="Switch to light mode"></button>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar" aria-label="Site">
+            <div class="sidebar-head">
+                <a class="brand" href="/" data-nav="home">shreyas atre</a>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode"></button>
+            </div>
+
+            <label class="search">
+                <span class="label">search</span>
+                <input type="search" id="search" placeholder="Search writings" autocomplete="off">
+            </label>
+
+            <div id="results" class="group" hidden>
+                <h2 class="label" id="results-label">results</h2>
+                <div id="results-list"></div>
+            </div>
+
+            <div id="browse">
+                <div class="group">
+                    <h2 class="label">recent</h2>
+                    <div id="recent"></div>
+                </div>
+                <div class="group">
+                    <h2 class="label">by month</h2>
+                    <div id="months"></div>
+                    <a class="row" href="/?view=archive" data-nav="archive"><span class="t">All writings →</span></a>
+                </div>
+            </div>
+
+            <div class="group">
+                <h2 class="label">projects</h2>
+                <a class="row" href="/projects/semanticuialert/"><span class="t">Semantic UI Alert ↗</span></a>
+            </div>
+        </nav>
+
+        <main id="main" tabindex="-1">
+            <!-- Home -->
+            <section id="view-home" class="view">
+                <h1>hello, world. my name is shreyas.</h1>
+                <p class="muted intro">I am a software programmer who likes solving puzzles and problems. These days I also write — a short essay every day.</p>
+
+                <section class="calendar" aria-labelledby="calendar-title">
+                    <h2 id="calendar-title" class="calendar-title"></h2>
+                    <div class="stats" id="stats"></div>
+                    <div class="grid-scroll">
+                        <div class="grid-wrap" id="grid"></div>
+                    </div>
+                    <div class="preview" id="preview" aria-live="polite">
+                        <p class="muted hint">Pick a filled day to preview it.</p>
+                    </div>
+                </section>
+
+                <section class="latest" id="latest" aria-label="Latest writing" hidden>
+                    <p class="label" id="latest-label"></p>
+                    <h2 id="latest-title"></h2>
+                    <p id="latest-excerpt"></p>
+                    <a id="latest-link" href="/">Continue reading →</a>
+                </section>
+            </section>
+
+            <!-- One essay -->
+            <section id="view-essay" class="view" hidden>
+                <a class="back-inline" href="/" data-nav="home">← home</a>
+                <article>
+                    <h1 id="essay-title"></h1>
+                    <p class="muted"><em id="essay-date"></em></p>
+                    <div id="essay-body"></div>
+                </article>
+                <nav class="pager" aria-label="More writings">
+                    <a id="pager-older" class="older" href="/" hidden><span class="muted">← older</span><span class="t"></span></a>
+                    <a id="pager-newer" class="newer" href="/" hidden><span class="muted">newer →</span><span class="t"></span></a>
+                </nav>
+            </section>
+
+            <!-- All writings -->
+            <section id="view-archive" class="view" hidden>
+                <h1>All writings</h1>
+                <p class="muted" id="archive-count"></p>
+                <div id="archive"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/scripts/marked.umd.js"></script>
+    <script src="/scripts/scripts.js"></script>
 </body>
 </html>
