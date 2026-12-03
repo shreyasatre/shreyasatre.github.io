@@ -1,5 +1,4 @@
 # Fear of Failing Routines
-
 _December 1, 2026._
 
 It’s not the first time that I’ve tried writing regularly. There have been so many attempts that I don’t even have a way to count the previous ones. The common thread has been the discovery of a tool or a method that inspires me to write, and a commitment to myself about fulfilling the promise of keeping up with this newfound enthusiastic routine.

@@ -1,5 +1,4 @@
 # What am I Supposed to Feel?
-
 _November 30, 2026._
 
 Few days ago I read a comment that summed up how in the year 2026 we have entered the age of diminished attention. “Who thought it was a good idea to show a six seconds highlight before a 10 seconds video? Are you so incapable of spending a few seconds to form your opinion that you need to be spoonfed what to pay attention to?”
