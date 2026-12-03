@@ -176,16 +176,27 @@
     $("search").addEventListener("input", renderSidebar);
 
     // ---------- Home: stats, calendar, latest ----------
+    // A streak counts days written. One missed day is forgiven (GRACE_DAYS); two in a row end it.
+    var GRACE_DAYS = 1;
     function streaks() {
-        var current = 0, longest = 0, run = 0, prev = null;
-        entries.slice().reverse().forEach(function (e) {
-            run = prev && daysBetween(prev, e.dateObj) === 1 ? run + 1 : 1;
+        var maxGap = GRACE_DAYS + 1;
+        var longest = 0, run = 0, prev = null;
+        entries.slice().reverse().forEach(function (e) {           // oldest first
+            var gap = prev ? daysBetween(prev, e.dateObj) : null;
+            if (gap === 0) return;                                  // a second essay on the same day
+            run = gap !== null && gap <= maxGap ? run + 1 : 1;
             longest = Math.max(longest, run);
             prev = e.dateObj;
         });
-        if (entries.length && daysBetween(entries[0].dateObj, startOfToday()) <= 1) {
-            var d = entries[0].dateObj;
-            while (byDay[dayKey(d)]) { current++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1); }
+        var current = 0;
+        if (entries.length && daysBetween(entries[0].dateObj, startOfToday()) <= maxGap) {
+            current = 1;
+            for (var i = 0; i + 1 < entries.length; i++) {          // newest first
+                var g = daysBetween(entries[i + 1].dateObj, entries[i].dateObj);
+                if (g === 0) continue;
+                if (g > maxGap) break;
+                current++;
+            }
         }
         return { current: current, longest: longest };
     }

@@ -15,5 +15,7 @@ It's plain HTML, CSS and JavaScript served by GitHub Pages; there is no build st
 - Essays are rendered in the browser with [marked](https://github.com/markedjs/marked)
   (`scripts/marked.umd.js`, MIT licence).
 - Dark mode is the default; a reader's light/dark choice is remembered in their browser.
+- Streaks count days written and forgive one missed day; two missed days in a row end a streak
+  (`GRACE_DAYS` in `scripts/scripts.js`).
 
 To preview locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
